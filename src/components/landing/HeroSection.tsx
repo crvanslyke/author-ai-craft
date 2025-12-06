@@ -72,8 +72,8 @@ export function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-          You've created hundreds of hours of podcasts, blog posts, and insights. 
-          Learn the proven workflow to transform that gold mine into your authored book—with AI as your assistant, not your ghostwriter.
+          You've created hundreds of hours of podcasts, blog posts, YouTube videos, and insights. 
+          Learn the proven workflow to transform that gold mine into a book that's uniquely you—with AI as your colleague, not your ghostwriter.
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
