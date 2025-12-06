@@ -96,9 +96,6 @@ export function HeroSection() {
           </Button>
         </form>
 
-        <p className="text-sm text-muted-foreground mt-4">
-          Join 500+ creators who've started their book journey
-        </p>
       </div>
     </section>
   );
