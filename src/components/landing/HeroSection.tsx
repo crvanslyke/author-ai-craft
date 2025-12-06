@@ -67,8 +67,8 @@ export function HeroSection() {
         </div>
 
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-semibold text-foreground leading-tight mb-6 text-balance">
-          Turn Your Content Archive Into a{" "}
-          <span className="text-primary">Finished Book</span>
+          AI-Assisted Author:{" "}
+          <span className="text-primary">The Book You've Already Written</span>
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
