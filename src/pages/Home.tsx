@@ -1,12 +1,44 @@
+import { Helmet } from "react-helmet-async";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Mic, FileText, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "AI-Assisted Author",
+  url: "https://author-ai-craft.lovable.app/",
+  description:
+    "Turn your existing content into a published book with an AI-assisted workflow.",
+  publisher: {
+    "@type": "Organization",
+    name: "AI-Assisted Author",
+    url: "https://author-ai-craft.lovable.app/",
+  },
+};
+
 const Home = () => {
   return (
     <main className="min-h-screen bg-background">
+      <Helmet>
+        <title>AI-Assisted Author — Turn Your Content into a Published Book</title>
+        <meta
+          name="description"
+          content="Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow."
+        />
+        <link rel="canonical" href="https://author-ai-craft.lovable.app/" />
+        <meta property="og:title" content="AI-Assisted Author — Turn Your Content into a Published Book" />
+        <meta
+          property="og:description"
+          content="Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow."
+        />
+        <meta property="og:url" content="https://author-ai-craft.lovable.app/" />
+        <script type="application/ld+json">
+          {JSON.stringify(websiteSchema)}
+        </script>
+      </Helmet>
       <NavBar />
 
       {/* Hero */}

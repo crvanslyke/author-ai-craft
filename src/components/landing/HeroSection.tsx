@@ -99,8 +99,10 @@ export function HeroSection() {
 
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
           <Input
+            id="hero-email"
             type="email"
             placeholder="Enter your email"
+            aria-label="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="h-12 bg-card border-border text-foreground placeholder:text-muted-foreground"
