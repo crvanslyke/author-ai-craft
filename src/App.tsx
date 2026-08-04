@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Course from "./pages/Course";
 import Unsubscribe from "./pages/Unsubscribe";
+import SocialPreview from "./pages/SocialPreview";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
