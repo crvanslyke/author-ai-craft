@@ -112,7 +112,7 @@ const SocialPreview = () => {
               </h2>
               <div className="border border-border rounded-lg overflow-hidden bg-card shadow-sm">
                 <img
-                  src={data.image}
+                  src={previewImageUrl(data.image)}
                   alt=""
                   className="w-full aspect-[1200/630] object-cover bg-muted"
                 />
