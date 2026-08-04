@@ -24,7 +24,8 @@ export function HeroSection() {
     setIsLoading(true);
 
     try {
-      const { error } = await supabase.from("leads").insert({ email: email.trim() });
+      const cleanEmail = email.trim();
+      const { error } = await supabase.from("leads").insert({ email: cleanEmail });
 
       if (error) {
         if (error.code === "23505") {
@@ -36,6 +37,26 @@ export function HeroSection() {
           throw error;
         }
       } else {
+        // Fire-and-forget internal notification — never block the visitor.
+        supabase.functions
+          .invoke("send-transactional-email", {
+            body: {
+              templateName: "new-lead-notification",
+              idempotencyKey: `new-lead-${cleanEmail.toLowerCase()}`,
+              templateData: {
+                leadEmail: cleanEmail,
+                submittedAt: new Date().toLocaleString("en-US", {
+                  dateStyle: "long",
+                  timeStyle: "short",
+                }),
+                source: "Website signup form",
+              },
+            },
+          })
+          .catch((notifyError) => {
+            console.error("Lead notification failed:", notifyError);
+          });
+
         toast({
           title: "You're on the list!",
           description: "Check your inbox for the guide.",
