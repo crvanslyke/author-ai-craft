@@ -50,6 +50,7 @@ const Course = () => {
           content="Learn the proven workflow to turn your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig."
         />
         <meta property="og:url" content="https://author-ai-craft.lovable.app/course" />
+        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
         <script type="application/ld+json">
           {JSON.stringify(courseSchema)}
         </script>
