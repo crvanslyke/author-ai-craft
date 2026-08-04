@@ -25,6 +25,17 @@ const shareData = {
 
 type RouteKey = keyof typeof shareData;
 
+const previewImageUrl = (canonicalUrl: string) => {
+  if (
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    return "/og-image.jpg";
+  }
+  return canonicalUrl;
+};
+
 const SocialPreview = () => {
   const [selectedRoute, setSelectedRoute] = useState<RouteKey>("/");
   const data = shareData[selectedRoute];
