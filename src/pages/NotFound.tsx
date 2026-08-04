@@ -13,7 +13,10 @@ const NotFound = () => {
     <div className="flex min-h-screen items-center justify-center bg-muted">
       <Helmet>
         <title>Page Not Found — AI-Assisted Author</title>
-        <meta name="description" content="The page you requested could not be found." />
+        <meta
+          name="description"
+          content="The page you requested could not be found. Return to the AI-Assisted Author homepage to learn how to turn your content into a book."
+        />
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <div className="text-center">
