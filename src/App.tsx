@@ -21,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/course" element={<Course />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
+          <Route path="/social-preview" element={<SocialPreview />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
