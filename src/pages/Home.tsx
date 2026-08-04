@@ -35,6 +35,7 @@ const Home = () => {
           content="Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow."
         />
         <meta property="og:url" content="https://author-ai-craft.lovable.app/" />
+        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
         <script type="application/ld+json">
           {JSON.stringify(websiteSchema)}
         </script>
