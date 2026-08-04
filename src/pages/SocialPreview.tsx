@@ -48,6 +48,7 @@ const SocialPreview = () => {
           name="description"
           content="Preview how AI-Assisted Author looks when shared on social platforms."
         />
+        <meta name="robots" content="noindex, follow" />
         <link
           rel="canonical"
           href="https://author-ai-craft.lovable.app/social-preview"
