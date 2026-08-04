@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Course from "./pages/Course";
 import Unsubscribe from "./pages/Unsubscribe";
+import SocialPreview from "./pages/SocialPreview";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/course" element={<Course />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
+          <Route path="/social-preview" element={<SocialPreview />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

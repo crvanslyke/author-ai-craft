@@ -1,4 +1,5 @@
 import { BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,6 +20,12 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-6">
+            <Link
+              to="/social-preview"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Share preview
+            </Link>
             <a
               href="#"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
