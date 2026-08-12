@@ -1,31 +1,28 @@
-# Fix custom domain routing for /empowered
+# Fix the double-slash 404 from the domain forward
 
-## Goal
-Make `https://aiassistedauthor.ai/empowered` serve the Empowered Podcasting Conference landing page instead of redirecting to the homepage.
+## What's actually happening
 
-## Current situation
-- `https://author-ai-craft.lovable.app/empowered` works correctly and shows EPC content.
-- The custom domain `aiassistedauthor.ai` is currently forwarding all traffic to the homepage, stripping any path (e.g., `/empowered`).
+I checked the live requests:
 
-## Plan
+- `https://aiassistedauthor.ai/empowered` returns a 302 redirect from **Squarespace** to
+  `https://author-ai-craft.lovable.app//empowered` (note the two slashes).
+- That double-slash URL loads the app, but the router has no route named `//empowered`, so it shows the 404 page.
 
-1. Inspect current domain configuration
-   - Check the custom domain status and DNS setup in the project.
-   - Confirm whether the domain is connected inside Lovable or only forwarded at the registrar.
+Cause: the forwarding rule in Squarespace has a trailing `/` on the destination URL, and the visitor's path (`/empowered`) gets appended to it.
 
-2. Remove the registrar-level redirect/forward
-   - The domain is likely set to "URL redirect" or "domain forwarding" at the registrar (GoDaddy, Namecheap, etc.).
-   - That must be removed so the domain can point directly at Lovable’s servers.
+## Fix (two parts)
 
-3. Connect the domain directly in Lovable
-   - Add `aiassistedauthor.ai` in Project Settings → Domains.
-   - Add the required A records (`@` and `www`) and TXT verification record at the registrar.
-   - Wait for DNS propagation and SSL provisioning.
+### 1. App-side safety net (I can do this now)
+Add a small redirect inside the app that collapses repeated slashes in the URL path. So `//empowered` becomes `/empowered` automatically and the EPC page loads — even while the Squarespace forward stays as is.
 
-4. Verify the fix
-   - Confirm `https://aiassistedauthor.ai/empowered` loads the EPC page.
-   - Confirm the homepage and `/course` still work on the custom domain.
+### 2. Registrar fix (you or whoever manages Squarespace)
+In Squarespace's domain forwarding settings, change the destination from
+`https://author-ai-craft.lovable.app/` to `https://author-ai-craft.lovable.app`
+(remove the trailing slash).
 
-## What I need from you
-- Which registrar or DNS provider manages `aiassistedauthor.ai`? (e.g., GoDaddy, Namecheap, Cloudflare, Squarespace)
-- Do you have login access to that account, or should I write step-by-step instructions for you to pass to whoever manages it?
+Better long term: stop forwarding entirely and connect `aiassistedauthor.ai` directly in Lovable's domain settings, so the real domain serves the site instead of bouncing to the lovable.app URL.
+
+## Technical detail
+- Add a `PathNormalizer` component mounted inside `BrowserRouter` in `src/App.tsx`.
+- On location change, if `pathname` contains `//`, `navigate(collapsedPath + search + hash, { replace: true })`.
+- No other files or routes change.
