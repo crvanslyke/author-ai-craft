@@ -1,28 +1,35 @@
-# Fix the double-slash 404 from the domain forward
+# Squarespace fix for the /empowered 404
 
-## What's actually happening
+## What's wrong
 
-I checked the live requests:
+I tested the live URL:
 
-- `https://aiassistedauthor.ai/empowered` returns a 302 redirect from **Squarespace** to
-  `https://author-ai-craft.lovable.app//empowered` (note the two slashes).
-- That double-slash URL loads the app, but the router has no route named `//empowered`, so it shows the 404 page.
+- `https://aiassistedauthor.ai/empowered` → redirects to
+  `https://author-ai-craft.lovable.app//empowered` (two slashes)
+- That double slash doesn't match any page, so you get the 404.
 
-Cause: the forwarding rule in Squarespace has a trailing `/` on the destination URL, and the visitor's path (`/empowered`) gets appended to it.
+The forwarding rule in Squarespace has a trailing `/` at the end of the destination, and your path gets tacked on after it.
 
-## Fix (two parts)
+## What to change in Squarespace
 
-### 1. App-side safety net (I can do this now)
-Add a small redirect inside the app that collapses repeated slashes in the URL path. So `//empowered` becomes `/empowered` automatically and the EPC page loads — even while the Squarespace forward stays as is.
+1. Log in to Squarespace and open the account that manages `aiassistedauthor.ai`.
+2. Go to **Settings → Domains** and click `aiassistedauthor.ai`.
+3. Find the **Domain forwarding** (sometimes "Forwarding" or "Redirect") setting.
+4. Change the destination from:
+   `https://author-ai-craft.lovable.app/`
+   to:
+   `https://author-ai-craft.lovable.app`
+   (delete the trailing slash only)
+5. Make sure the forward type is set to forward **with path** (options are usually "forward path" vs "forward to root"). If it's set to root-only, `/empowered` will be dropped entirely.
+6. Save, then wait a few minutes and test `https://aiassistedauthor.ai/empowered`.
 
-### 2. Registrar fix (you or whoever manages Squarespace)
-In Squarespace's domain forwarding settings, change the destination from
-`https://author-ai-craft.lovable.app/` to `https://author-ai-craft.lovable.app`
-(remove the trailing slash).
+## Better long-term option
 
-Better long term: stop forwarding entirely and connect `aiassistedauthor.ai` directly in Lovable's domain settings, so the real domain serves the site instead of bouncing to the lovable.app URL.
+Forwarding always leaves visitors on the `author-ai-craft.lovable.app` address in their browser bar. Instead you can connect `aiassistedauthor.ai` directly in Lovable (Project Settings → Domains), so the real domain serves the site and every path works with no forwarding rule. I can walk you through that whenever you want.
 
-## Technical detail
-- Add a `PathNormalizer` component mounted inside `BrowserRouter` in `src/App.tsx`.
-- On location change, if `pathname` contains `//`, `navigate(collapsedPath + search + hash, { replace: true })`.
-- No other files or routes change.
+## Verify
+
+After the change, these should all load:
+- `aiassistedauthor.ai/`
+- `aiassistedauthor.ai/course`
+- `aiassistedauthor.ai/empowered`
