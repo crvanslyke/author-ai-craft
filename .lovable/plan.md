@@ -1,35 +1,47 @@
-# Squarespace fix for the /empowered 404
+# Connect aiassistedauthor.ai directly to Lovable
 
-## What's wrong
+## Problem
+`aiassistedauthor.ai` is currently reaching the site through a simple URL redirect/forward rather than being connected as a custom domain. That breaks deep links: `/empowered` gets dropped or mangled on the way to the Lovable URL. Every new page added will have the same issue.
 
-I tested the live URL:
+## Goal
+Connect `aiassistedauthor.ai` directly to the Lovable project as its primary custom domain, so paths, SEO, and social previews work correctly.
 
-- `https://aiassistedauthor.ai/empowered` → redirects to
-  `https://author-ai-craft.lovable.app//empowered` (two slashes)
-- That double slash doesn't match any page, so you get the 404.
+## Plan
 
-The forwarding rule in Squarespace has a trailing `/` at the end of the destination, and your path gets tacked on after it.
+1. **Add the domain in Lovable**
+   - Project Settings → Project section → Domains
+   - Click **Connect Domain**
+   - Enter `aiassistedauthor.ai`
+   - Also add `www.aiassistedauthor.ai` as a separate entry
 
-## What to change in Squarespace
+2. **Update DNS at the domain registrar**
+   - Remove or disable the existing redirect/forward for `aiassistedauthor.ai`
+   - Add Lovable's required records:
+     - A record @ → `185.158.133.1`
+     - A record www → `185.158.133.1`
+     - TXT record `_lovable` → value shown in Lovable's setup dialog
+   - If the registrar is Squarespace, use its DNS panel; if the domain uses Cloudflare proxy, enable proxy mode in Lovable's Advanced setup
 
-1. Log in to Squarespace and open the account that manages `aiassistedauthor.ai`.
-2. Go to **Settings → Domains** and click `aiassistedauthor.ai`.
-3. Find the **Domain forwarding** (sometimes "Forwarding" or "Redirect") setting.
-4. Change the destination from:
-   `https://author-ai-craft.lovable.app/`
-   to:
-   `https://author-ai-craft.lovable.app`
-   (delete the trailing slash only)
-5. Make sure the forward type is set to forward **with path** (options are usually "forward path" vs "forward to root"). If it's set to root-only, `/empowered` will be dropped entirely.
-6. Save, then wait a few minutes and test `https://aiassistedauthor.ai/empowered`.
+3. **Set the primary domain**
+   - Once both `aiassistedauthor.ai` and `www.aiassistedauthor.ai` verify, choose one as primary in Lovable
+   - The other will redirect to the primary automatically
 
-## Better long-term option
+4. **Verify routing**
+   - Confirm `https://aiassistedauthor.ai/` loads the homepage
+   - Confirm `https://aiassistedauthor.ai/empowered` loads the EPC page (not a redirect to `/`)
+   - Confirm `https://aiassistedauthor.ai/course` works
 
-Forwarding always leaves visitors on the `author-ai-craft.lovable.app` address in their browser bar. Instead you can connect `aiassistedauthor.ai` directly in Lovable (Project Settings → Domains), so the real domain serves the site and every path works with no forwarding rule. I can walk you through that whenever you want.
+5. **Update site references if needed**
+   - Check `index.html` and any hardcoded absolute URLs (og:image, canonical links, email templates) to ensure they still resolve
+   - If any reference the old `author-ai-craft.lovable.app` URL, update to `https://aiassistedauthor.ai`
 
-## Verify
+6. **Republish if required**
+   - Custom domains connect to the published build; publish/update if the latest changes are not live
 
-After the change, these should all load:
-- `aiassistedauthor.ai/`
-- `aiassistedauthor.ai/course`
-- `aiassistedauthor.ai/empowered`
+## What I will do vs. what you need to do
+
+- I can update any hardcoded URLs in the code once the domain is connected.
+- You (or whoever controls the domain) will need to add the DNS records and remove the old redirect, because registrar/DNS access is outside Lovable.
+
+## Expected outcome
+`aiassistedauthor.ai` becomes the canonical address. Deep links like `/empowered` work directly, SEO authority consolidates on one domain, and future pages will not need redirect workarounds.
