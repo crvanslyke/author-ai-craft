@@ -1,47 +1,66 @@
 # Connect aiassistedauthor.ai directly to Lovable
 
-## Problem
-`aiassistedauthor.ai` is currently reaching the site through a simple URL redirect/forward rather than being connected as a custom domain. That breaks deep links: `/empowered` gets dropped or mangled on the way to the Lovable URL. Every new page added will have the same issue.
+## Why this matters
+`aiassistedauthor.ai` is currently forwarding visitors to `author-ai-craft.lovable.app`. That forwarding drops deep paths like `/empowered`, so every new page will keep breaking. Connecting the domain directly fixes this permanently.
 
-## Goal
-Connect `aiassistedauthor.ai` directly to the Lovable project as its primary custom domain, so paths, SEO, and social previews work correctly.
+## Costs
+- Requires a paid Lovable plan (Pro or higher) to use custom domains.
+- Your existing yearly domain registration fee for `aiassistedauthor.ai` stays the same.
+- No separate Lovable charge for connecting the domain.
 
-## Plan
+## Risks and how we mitigate them
+- **Brief downtime while DNS propagates.** We do this at a low-traffic time and keep the old redirect until the new setup is verified.
+- **Email disruption.** If `aiassistedauthor.ai` handles email, its MX records must stay in place. Your notification emails currently send from `notify.aigoestocollege.com`, so this likely does not apply, but we will verify before changing anything.
+- **DNS typos.** We use the exact values Lovable provides and test each step.
 
-1. **Add the domain in Lovable**
-   - Project Settings → Project section → Domains
-   - Click **Connect Domain**
-   - Enter `aiassistedauthor.ai`
-   - Also add `www.aiassistedauthor.ai` as a separate entry
+## Step-by-step plan
 
-2. **Update DNS at the domain registrar**
-   - Remove or disable the existing redirect/forward for `aiassistedauthor.ai`
-   - Add Lovable's required records:
-     - A record @ → `185.158.133.1`
-     - A record www → `185.158.133.1`
-     - TXT record `_lovable` → value shown in Lovable's setup dialog
-   - If the registrar is Squarespace, use its DNS panel; if the domain uses Cloudflare proxy, enable proxy mode in Lovable's Advanced setup
+### Step 1: Confirm the current setup
+- Identify where `aiassistedauthor.ai` is registered/managed (Squarespace, Namecheap, GoDaddy, Cloudflare, etc.).
+- Check whether the domain is currently set to "forward/redirect" or has DNS records.
+- Confirm whether any email addresses use `@aiassistedauthor.ai`.
 
-3. **Set the primary domain**
-   - Once both `aiassistedauthor.ai` and `www.aiassistedauthor.ai` verify, choose one as primary in Lovable
-   - The other will redirect to the primary automatically
+### Step 2: Start the connection in Lovable
+- Go to **Project Settings → Project section → Domains**.
+- Click **Connect Domain**.
+- Enter `aiassistedauthor.ai`.
+- Add `www.aiassistedauthor.ai` as a separate domain entry.
+- Copy the DNS records Lovable shows (A records and TXT verification record).
 
-4. **Verify routing**
-   - Confirm `https://aiassistedauthor.ai/` loads the homepage
-   - Confirm `https://aiassistedauthor.ai/empowered` loads the EPC page (not a redirect to `/`)
-   - Confirm `https://aiassistedauthor.ai/course` works
+### Step 3: Update DNS at the domain provider
+- Remove or disable the existing redirect/forward for `aiassistedauthor.ai`.
+- Add the DNS records from Lovable:
+  - **A record** for `@` (root) pointing to `185.158.133.1`
+  - **A record** for `www` pointing to `185.158.133.1`
+  - **TXT record** for `_lovable` with the verification value Lovable provides
+- If the domain uses Cloudflare proxy, enable proxy mode in Lovable's Advanced setup.
+- Keep any existing MX records if email is used on this domain.
 
-5. **Update site references if needed**
-   - Check `index.html` and any hardcoded absolute URLs (og:image, canonical links, email templates) to ensure they still resolve
-   - If any reference the old `author-ai-craft.lovable.app` URL, update to `https://aiassistedauthor.ai`
+### Step 4: Wait for verification
+- Lovable will verify the DNS records automatically.
+- This can take a few minutes to 72 hours, but usually completes within an hour.
 
-6. **Republish if required**
-   - Custom domains connect to the published build; publish/update if the latest changes are not live
+### Step 5: Set the primary domain
+- Once both `aiassistedauthor.ai` and `www.aiassistedauthor.ai` show as verified, choose one as the primary domain.
+- The non-primary one will redirect to the primary automatically.
 
-## What I will do vs. what you need to do
+### Step 6: Test routing
+- Visit `https://aiassistedauthor.ai/` and confirm the homepage loads.
+- Visit `https://aiassistedauthor.ai/empowered` and confirm the EPC page loads (not a redirect to `/`).
+- Visit `https://aiassistedauthor.ai/course` and confirm it works.
+- Test the `www` version as well.
 
-- I can update any hardcoded URLs in the code once the domain is connected.
-- You (or whoever controls the domain) will need to add the DNS records and remove the old redirect, because registrar/DNS access is outside Lovable.
+### Step 7: Update hardcoded URLs in the project
+- Search the codebase for `author-ai-craft.lovable.app` and replace with `https://aiassistedauthor.ai` where appropriate.
+- Likely places: `index.html` (og:image, canonical), email templates, footer/CTA links.
+- I will handle this code update once the domain is connected.
+
+### Step 8: Republish
+- Publish/update the site so the latest build is live on the custom domain.
+
+## What you need to do vs. what I will do
+- **You:** Provide access or make changes at your domain registrar/DNS provider. Lovable cannot do this for you.
+- **I:** Update any hardcoded URLs in the code and verify the site after DNS is connected.
 
 ## Expected outcome
-`aiassistedauthor.ai` becomes the canonical address. Deep links like `/empowered` work directly, SEO authority consolidates on one domain, and future pages will not need redirect workarounds.
+`aiassistedauthor.ai` becomes the canonical address. Deep links, SEO, social previews, and future pages all work correctly without redirect workarounds.
