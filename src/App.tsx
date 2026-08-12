@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Course from "./pages/Course";
+import Empowered from "./pages/Empowered";
 import Unsubscribe from "./pages/Unsubscribe";
 import SocialPreview from "./pages/SocialPreview";
 import NotFound from "./pages/NotFound";
@@ -20,6 +21,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/course" element={<Course />} />
+          <Route path="/empowered" element={<Empowered />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/social-preview" element={<SocialPreview />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
