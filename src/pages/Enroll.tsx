@@ -60,7 +60,7 @@ const enrollSchema = {
     {
       "@type": "Offer",
       name: "Live cohort + self-paced course",
-      price: EARLY_PRICING ? "900" : "1000",
+      price: "1000",
       priceCurrency: "USD",
       url: PAGE_URL,
     },
