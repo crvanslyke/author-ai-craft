@@ -1,4 +1,7 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { NavBar } from "@/components/NavBar";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { ValueProposition } from "@/components/landing/ValueProposition";
