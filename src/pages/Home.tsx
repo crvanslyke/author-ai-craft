@@ -57,12 +57,17 @@ const Home = () => {
             Dr. Brad and Dr. Craig help content creators transform podcasts, blog posts, and videos into published books—without losing what makes your voice yours.
           </p>
 
-          <Button asChild size="lg" className="h-12 px-8 gap-2">
-            <Link to="/course">
-              Explore the Course
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button asChild size="lg" className="h-12 px-8 gap-2">
+              <Link to="/enroll">
+                Enroll Now
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-12 px-8 gap-2">
+              <Link to="/course">Explore the Course</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -147,7 +152,7 @@ const Home = () => {
             Discover the step-by-step process for turning your content library into a published book.
           </p>
           <Button asChild size="lg" className="h-12 px-8 gap-2">
-            <Link to="/course">
+            <Link to="/enroll">
               Get Started
               <ArrowRight className="w-4 h-4" />
             </Link>

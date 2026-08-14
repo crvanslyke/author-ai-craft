@@ -62,6 +62,25 @@ const Course = () => {
       <ProcessSection />
       <AudienceSection />
       <LeadersSection />
+
+      <section className="py-20 px-4 bg-secondary/30">
+        <div className="container max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-foreground mb-4">
+            Ready to Start?
+          </h2>
+          <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+            Reserve your place in the self-paced course, or apply for one of ten seats in the
+            January 2027 live cohort.
+          </p>
+          <Button asChild size="lg" className="h-12 px-8 gap-2">
+            <Link to="/enroll">
+              See enrollment options
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );
