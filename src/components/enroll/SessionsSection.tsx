@@ -9,7 +9,7 @@ const sessions: Session[] = [
   { number: "Session 3", title: "Finding your book's theme, angle, and structure" },
   { number: "Session 4", title: "Drafting and refining with AI" },
   { number: "Session 5", title: "Polishing your chapters" },
-  { number: "Session 6", title: "Wrap up and next steps" },
+  { number: "Session 6", title: "Publication options and next steps" },
 ];
 
 export function SessionsSection() {
