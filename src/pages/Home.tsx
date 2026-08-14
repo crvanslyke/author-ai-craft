@@ -79,7 +79,7 @@ const Home = () => {
               From Content Creator to Published Author
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              You've already done the hard work creating a vast library of insights, stories, and expertise. We show you how to shape it into the book only you can write.
+              You've already done the hard work by creating a vast library of insights, stories, and expertise. We show you how to shape it into the book only you can write.
             </p>
           </div>
 
