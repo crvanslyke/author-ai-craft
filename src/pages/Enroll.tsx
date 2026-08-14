@@ -259,16 +259,16 @@ const Enroll = () => {
 
             <div className="rounded-xl border border-border bg-card p-6">
               <h3 className="font-serif font-medium text-lg text-foreground mb-3">
-                Live cohort — $1,000 list
+                Live cohort — $1,000
               </h3>
               <p className="mb-3">
                 Ten participants. Nothing is purchased here — you apply, Craig reviews the
                 application, and accepted applicants receive a payment link by email.
               </p>
               <p>
-                <strong className="text-foreground">$900</strong> if you apply on or before December 1,
-                2026, otherwise <strong className="text-foreground">$1,000</strong>. Includes six
-                90-minute live sessions and the full self-paced course. Starts January 2027.
+                <strong className="text-foreground">$1,000</strong> flat — no early-bird discount on
+                the cohort. Includes six 90-minute live sessions and the full self-paced course.
+                Starts January 2027.
               </p>
             </div>
 
