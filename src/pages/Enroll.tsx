@@ -186,10 +186,7 @@ const Enroll = () => {
         </div>
       </section>
 
-      {/* 2 · The method */}
-      <MethodSection />
-
-      {/* 3 · The six live sessions */}
+      {/* 2 · The six live cohort sessions */}
       <SessionsSection />
 
       {/* 4 · Tier comparison */}
