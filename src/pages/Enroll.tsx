@@ -31,7 +31,9 @@ const SEATS_OPEN = true;
 
 const SELF_PACED_BALANCE = EARLY_PRICING ? "$300" : "$400";
 const SELF_PACED_TOTAL = EARLY_PRICING ? "$400" : "$500";
-const LIVE_PRICE = "$1,000";
+const LIVE_PRICE_EARLY = "$900";
+const LIVE_PRICE_STANDARD = "$1,000";
+const LIVE_PRICE = EARLY_PRICING ? LIVE_PRICE_EARLY : LIVE_PRICE_STANDARD;
 
 const enrollSchema = {
   "@context": "https://schema.org",
@@ -60,7 +62,7 @@ const enrollSchema = {
     {
       "@type": "Offer",
       name: "Live cohort + self-paced course",
-      price: "1000",
+      price: EARLY_PRICING ? "900" : "1000",
       priceCurrency: "USD",
       url: PAGE_URL,
     },
@@ -121,6 +123,7 @@ const forYou = [
 const notForYou = [
   "You have no existing content yet.",
   "You're looking for a ghostwriter to produce the book for you.",
+  "You want AI to write your book for you.",
   "You can't invest the between-session working time.",
 ];
 
@@ -176,7 +179,7 @@ const Enroll = () => {
             <div className="rounded-xl border border-primary/40 bg-primary/5 p-6 flex flex-col">
               <h2 className="font-serif font-semibold text-xl text-foreground mb-1">Live cohort</h2>
               <p className="text-sm text-muted-foreground mb-4">
-                {LIVE_PRICE} · ten participants · application only
+                {LIVE_PRICE_EARLY} early · {LIVE_PRICE_STANDARD} standard · ten participants · application only
               </p>
               <div className="mt-auto">
                 <ApplyButton />
@@ -259,16 +262,17 @@ const Enroll = () => {
 
             <div className="rounded-xl border border-border bg-card p-6">
               <h3 className="font-serif font-medium text-lg text-foreground mb-3">
-                Live cohort — $1,000
+                Live cohort — {LIVE_PRICE_EARLY} early / {LIVE_PRICE_STANDARD} standard
               </h3>
               <p className="mb-3">
                 Ten participants. Nothing is purchased here — you apply, Craig reviews the
                 application, and accepted applicants receive a payment link by email.
               </p>
               <p>
-                <strong className="text-foreground">$1,000</strong> flat — no early-bird discount on
-                the cohort. Includes six 90-minute live sessions and the full self-paced course.
-                Starts January 2027.
+                Apply on or before <strong className="text-foreground">December 1, 2026</strong> and
+                the cohort is <strong className="text-foreground">{LIVE_PRICE_EARLY}</strong>. After
+                December 1, the cohort is <strong className="text-foreground">{LIVE_PRICE_STANDARD}</strong>.
+                Includes six 90-minute live sessions and the full self-paced course. Starts January 2027.
               </p>
             </div>
 
