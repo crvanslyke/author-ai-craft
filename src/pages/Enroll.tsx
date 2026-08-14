@@ -31,7 +31,9 @@ const SEATS_OPEN = true;
 
 const SELF_PACED_BALANCE = EARLY_PRICING ? "$300" : "$400";
 const SELF_PACED_TOTAL = EARLY_PRICING ? "$400" : "$500";
-const LIVE_PRICE = "$1,000";
+const LIVE_PRICE_EARLY = "$900";
+const LIVE_PRICE_STANDARD = "$1,000";
+const LIVE_PRICE = EARLY_PRICING ? LIVE_PRICE_EARLY : LIVE_PRICE_STANDARD;
 
 const enrollSchema = {
   "@context": "https://schema.org",
