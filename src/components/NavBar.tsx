@@ -8,6 +8,7 @@ export function NavBar() {
   const links = [
     { to: "/", label: "Home" },
     { to: "/course", label: "The Course" },
+    { to: "/enroll", label: "Enroll" },
   ];
 
   return (
