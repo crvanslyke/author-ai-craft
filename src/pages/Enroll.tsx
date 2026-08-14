@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
-import { MethodSection } from "@/components/enroll/MethodSection";
+
 import { SessionsSection } from "@/components/enroll/SessionsSection";
 import { TierComparison } from "@/components/enroll/TierComparison";
 import { FaqSection } from "@/components/enroll/FaqSection";
