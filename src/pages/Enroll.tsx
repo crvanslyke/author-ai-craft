@@ -21,7 +21,7 @@ const PAGE_URL = "https://author-ai-craft.lovable.app/enroll";
 const STRIPE_DEPOSIT_URL = "";
 
 /** Google Form for the live cohort application. */
-const APPLICATION_FORM_URL = "https://forms.gle/st592WPXMoHmvhXi7";
+const APPLICATION_FORM_URL = "https://forms.gle/YdYhhFRGSjwKYPn98";
 
 /** Set to false once the December 1, 2026 early-pricing deadline passes. */
 const EARLY_PRICING = true;
