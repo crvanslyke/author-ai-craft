@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 const audienceItems = [
   {
     title: "Podcasters",
-    description: "You have 100+ episodes of interviews and insights that could become a book.",
+    description: "You have hours of episodes of interviews and insights that could become a book.",
   },
   {
     title: "Bloggers & Writers",
