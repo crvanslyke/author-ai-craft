@@ -13,7 +13,7 @@ const rows: Row[] = [
   { feature: "Direct access to Brad and Craig", selfPaced: false, live: true },
   { feature: "Cohort community", selfPaced: false, live: true },
   { feature: "Capacity", selfPaced: "Unlimited", live: "10 participants" },
-  { feature: "Price", selfPaced: "$400 early / $500 standard", live: "$900 early / $1,000 standard" },
+  { feature: "Price", selfPaced: "$400 early / $500 standard", live: "$1,000" },
 ];
 
 function Cell({ value }: { value: string | boolean }) {
