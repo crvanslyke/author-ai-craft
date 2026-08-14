@@ -12,15 +12,32 @@ interface Faq {
 }
 
 const faqs: Faq[] = [
-  { question: "What if I don't have enough content?", answer: null },
-  { question: "What AI tools do I need, and do they cost extra?", answer: null },
-  { question: "Do I need to be technical?", answer: null },
-  { question: "What if I can't make a session?", answer: null },
-  { question: "When exactly do the live sessions meet?", answer: null },
-  { question: "Who owns what I produce?", answer: null },
   {
-    question: "What if I have guests on my podcast — can I use those episodes?",
-    answer: null,
+    question: "What if I don't have enough content?",
+    answer:
+      "Generally, we recommend that you have at least 20-30 substantial pieces of content (episodes, blog posts, newsletter articles, etc.). If you don't have enough content, AI Assisted Author may not be right for you. But we encourage you to email craig@aigoestocollege.com for a discussion. You may have more content than you realize.",
+  },
+  {
+    question: "What AI tools do I need and do they cost extra?",
+    answer:
+      "We strongly recommend a paid subscription to either ChatGPT or Claude, although other AI tools can also work. The $20 per month plans are sufficient for most people. You'll also need access to Google NotebookLM, but if you have a Gmail account, you have access. AI tool subscriptions are not included in the AI Assisted Author fee.",
+  },
+  { question: "Do I need to be technical?", answer: "No." },
+  {
+    question: "What if I can't make a session?",
+    answer:
+      "Sessions will be recorded and Brad and Craig are available to answer any questions you may have.",
+  },
+  {
+    question: "When do the live sessions meet?",
+    answer:
+      "We will meet every other week for 90 minutes per session. We'll poll participants to find a mutually agreeable time.",
+  },
+  { question: "Who owns what I produce?", answer: "You do." },
+  {
+    question: "What if I have guests on my podcast? Can I use those episodes?",
+    answer:
+      "Yes, although we recommend some caution. We'll have a course video to discuss this.",
   },
 ];
 
