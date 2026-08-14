@@ -13,6 +13,7 @@ const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/course", changefreq: "weekly", priority: "0.8" },
   { path: "/empowered", changefreq: "weekly", priority: "0.8" },
+  { path: "/enroll", changefreq: "weekly", priority: "0.9" },
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {
