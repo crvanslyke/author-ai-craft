@@ -17,8 +17,8 @@ const PAGE_URL = "https://author-ai-craft.lovable.app/enroll";
  * Flip these by hand — no rebuild logic, no automation.
  * ------------------------------------------------------------- */
 
-/** Paste the live Stripe Payment Link for the $100 deposit here. */
-const STRIPE_DEPOSIT_URL = "";
+/** Google Form for self-paced course interest. */
+const SELF_PACED_INTEREST_FORM_URL = "https://forms.gle/VFmRz1Zd7hNoqFKf8";
 
 /** Google Form for the live cohort application. */
 const APPLICATION_FORM_URL = "https://forms.gle/YdYhhFRGSjwKYPn98";
@@ -70,29 +70,16 @@ const enrollSchema = {
 };
 
 function DepositButton({ className }: { className?: string }) {
-  if (!STRIPE_DEPOSIT_URL) {
-    return (
-      <div className={className}>
-        <Button size="lg" className="h-12 px-8 gap-2 w-full" disabled>
-          Reserve your spot — $100
-        </Button>
-        <p className="text-xs text-muted-foreground mt-2">
-          Checkout opens soon. Apply for the cohort or check back shortly.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className={className}>
       <Button asChild size="lg" className="h-12 px-8 gap-2 w-full">
-        <a href={STRIPE_DEPOSIT_URL}>
-          Reserve your spot — $100
-          <ArrowRight className="w-4 h-4" />
+        <a href={SELF_PACED_INTEREST_FORM_URL} target="_blank" rel="noopener noreferrer">
+          Register your interest
+          <ExternalLink className="w-4 h-4" />
         </a>
       </Button>
       <p className="text-xs text-muted-foreground mt-2">
-        Secure checkout via Stripe. Balance of {SELF_PACED_BALANCE} due January 2027.
+        Opens a short interest form in a new tab. We'll email you the $100 deposit payment link.
       </p>
     </div>
   );
