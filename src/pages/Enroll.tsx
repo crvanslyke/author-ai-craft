@@ -235,15 +235,16 @@ const Enroll = () => {
                 Self-paced — $500 list
               </h3>
               <p className="mb-3">
-                You pay a <strong className="text-foreground">$100 deposit</strong> today. The balance
-                is due in January 2027, when the course opens.
+                Nothing is purchased here — you fill out a short interest form and we email you a
+                payment link for the <strong className="text-foreground">$100 deposit</strong>. The
+                balance is due in January 2027, when the course opens.
               </p>
               <p>
-                Deposit on or before <strong className="text-foreground">December 1, 2026</strong> and
-                the balance is <strong className="text-foreground">$300</strong> — $400 in total.
-                After December 1, the balance is{" "}
-                <strong className="text-foreground">$400</strong> — $500 in total. The date of your
-                deposit is what sets the price; there is no separate early-bird checkout.
+                Pay the deposit on or before{" "}
+                <strong className="text-foreground">December 1, 2026</strong> and the balance is{" "}
+                <strong className="text-foreground">$300</strong> — $400 in total. After December 1,
+                the balance is <strong className="text-foreground">$400</strong> — $500 in total.
+                The date of your deposit is what sets the price.
               </p>
             </div>
 
@@ -278,8 +279,8 @@ const Enroll = () => {
             Ready When You Are
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Reserve a place in the self-paced course, or apply for one of the ten cohort seats. The
-            application takes about five minutes and opens in a new tab.
+            Register your interest in the self-paced course, or apply for one of the ten cohort
+            seats. Both forms take about five minutes and open in a new tab.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 text-left">
