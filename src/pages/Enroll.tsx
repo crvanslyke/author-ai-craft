@@ -17,8 +17,8 @@ const PAGE_URL = "https://author-ai-craft.lovable.app/enroll";
  * Flip these by hand — no rebuild logic, no automation.
  * ------------------------------------------------------------- */
 
-/** Paste the live Stripe Payment Link for the $100 deposit here. */
-const STRIPE_DEPOSIT_URL = "";
+/** Google Form for self-paced course interest. */
+const SELF_PACED_INTEREST_FORM_URL = "https://forms.gle/VFmRz1Zd7hNoqFKf8";
 
 /** Google Form for the live cohort application. */
 const APPLICATION_FORM_URL = "https://forms.gle/YdYhhFRGSjwKYPn98";
@@ -70,29 +70,16 @@ const enrollSchema = {
 };
 
 function DepositButton({ className }: { className?: string }) {
-  if (!STRIPE_DEPOSIT_URL) {
-    return (
-      <div className={className}>
-        <Button size="lg" className="h-12 px-8 gap-2 w-full" disabled>
-          Reserve your spot — $100
-        </Button>
-        <p className="text-xs text-muted-foreground mt-2">
-          Checkout opens soon. Apply for the cohort or check back shortly.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className={className}>
       <Button asChild size="lg" className="h-12 px-8 gap-2 w-full">
-        <a href={STRIPE_DEPOSIT_URL}>
-          Reserve your spot — $100
-          <ArrowRight className="w-4 h-4" />
+        <a href={SELF_PACED_INTEREST_FORM_URL} target="_blank" rel="noopener noreferrer">
+          Register your interest
+          <ExternalLink className="w-4 h-4" />
         </a>
       </Button>
       <p className="text-xs text-muted-foreground mt-2">
-        Secure checkout via Stripe. Balance of {SELF_PACED_BALANCE} due January 2027.
+        Opens a short interest form in a new tab. We'll email you the $100 deposit payment link.
       </p>
     </div>
   );
@@ -248,15 +235,16 @@ const Enroll = () => {
                 Self-paced — $500 list
               </h3>
               <p className="mb-3">
-                You pay a <strong className="text-foreground">$100 deposit</strong> today. The balance
-                is due in January 2027, when the course opens.
+                Nothing is purchased here — you fill out a short interest form and we email you a
+                payment link for the <strong className="text-foreground">$100 deposit</strong>. The
+                balance is due in January 2027, when the course opens.
               </p>
               <p>
-                Deposit on or before <strong className="text-foreground">December 1, 2026</strong> and
-                the balance is <strong className="text-foreground">$300</strong> — $400 in total.
-                After December 1, the balance is{" "}
-                <strong className="text-foreground">$400</strong> — $500 in total. The date of your
-                deposit is what sets the price; there is no separate early-bird checkout.
+                Pay the deposit on or before{" "}
+                <strong className="text-foreground">December 1, 2026</strong> and the balance is{" "}
+                <strong className="text-foreground">$300</strong> — $400 in total. After December 1,
+                the balance is <strong className="text-foreground">$400</strong> — $500 in total.
+                The date of your deposit is what sets the price.
               </p>
             </div>
 
@@ -291,8 +279,8 @@ const Enroll = () => {
             Ready When You Are
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Reserve a place in the self-paced course, or apply for one of the ten cohort seats. The
-            application takes about five minutes and opens in a new tab.
+            Register your interest in the self-paced course, or apply for one of the ten cohort
+            seats. Both forms take about five minutes and open in a new tab.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 text-left">
