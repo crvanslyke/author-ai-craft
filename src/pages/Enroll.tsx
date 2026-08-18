@@ -233,19 +233,17 @@ const Enroll = () => {
           <div className="space-y-6 text-muted-foreground leading-relaxed">
             <div className="rounded-xl border border-border bg-card p-6">
               <h3 className="font-serif font-medium text-lg text-foreground mb-3">
-                Self-paced — $500 list
+                Self-paced — {SELF_PACED_PRICE_EARLY} early / {SELF_PACED_PRICE_STANDARD} standard
               </h3>
               <p className="mb-3">
                 Nothing is purchased here — you fill out a short interest form and we email you a
-                payment link for the <strong className="text-foreground">$100 deposit</strong>. The
-                balance is due in January 2027, when the course opens.
+                payment link.
               </p>
               <p>
-                Pay the deposit on or before{" "}
-                <strong className="text-foreground">December 1, 2026</strong> and the balance is{" "}
-                <strong className="text-foreground">$300</strong> — $400 in total. After December 1,
-                the balance is <strong className="text-foreground">$400</strong> — $500 in total.
-                The date of your deposit is what sets the price.
+                Register on or before{" "}
+                <strong className="text-foreground">December 1, 2026</strong> and the price is{" "}
+                <strong className="text-foreground">{SELF_PACED_PRICE_EARLY}</strong>. After December 1,
+                the price is <strong className="text-foreground">{SELF_PACED_PRICE_STANDARD}</strong>.
               </p>
             </div>
 
