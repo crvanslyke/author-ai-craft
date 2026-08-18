@@ -80,7 +80,7 @@ function DepositButton({ className }: { className?: string }) {
         </a>
       </Button>
       <p className="text-xs text-muted-foreground mt-2">
-        Opens a short interest form in a new tab. We'll email you the $100 deposit payment link.
+        Opens a short interest form in a new tab. We'll email you the payment link.
       </p>
     </div>
   );
@@ -157,7 +157,7 @@ const Enroll = () => {
             <div className="rounded-xl border border-border bg-card p-6 flex flex-col">
               <h2 className="font-serif font-semibold text-xl text-foreground mb-1">Self-paced</h2>
               <p className="text-sm text-muted-foreground mb-4">
-                {SELF_PACED_TOTAL} total · $100 today, {SELF_PACED_BALANCE} in January
+                {SELF_PACED_PRICE_EARLY} early / {SELF_PACED_PRICE_STANDARD} standard
               </p>
               <div className="mt-auto">
                 <DepositButton />
