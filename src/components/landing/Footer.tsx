@@ -1,5 +1,4 @@
 import { BookOpen } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -18,27 +17,6 @@ export function Footer() {
           <p className="text-sm text-muted-foreground text-center">
             © {currentYear} AI-Assisted Author. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-6">
-            <Link
-              to="/social-preview"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Share preview
-            </Link>
-            <a
-              href="#"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Privacy
-            </a>
-            <a
-              href="#"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Terms
-            </a>
-          </div>
         </div>
       </div>
     </footer>
