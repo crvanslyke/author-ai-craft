@@ -5,7 +5,7 @@ const leaders = [
   {
     name: "Dr. Brad Miller",
     role: "Course Co-Creator",
-    bio: "An experienced educator and content strategist who has helped dozens of creators turn their expertise into published works. Dr. Brad brings practical frameworks for content organization and the human touch in AI-assisted writing.",
+    bio: "Dr. Brad Miller, D.Min. is a content machine. A retired pastor with 43+ years of ministry experience, prolific podcaster since 2012 with 1,600+ episodes across multiple shows, and a transformational leadership specialist. His first book, Dancing at My Granddaughter's Wedding, created using the AI Assisted Author process will be published this year.",
   },
   {
     name: "Dr. Craig Van Slyke",
