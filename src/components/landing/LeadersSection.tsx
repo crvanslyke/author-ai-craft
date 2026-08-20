@@ -10,7 +10,7 @@ const leaders = [
   {
     name: "Dr. Craig Van Slyke",
     role: "Course Co-Creator",
-    bio: "Craig Van Slyke, Ph.D., is an expert in human-AI collaboration and creator of the AI Assisted Author method, giving creators the systems and techniques that let them leverage AI without losing their authentic voice. He has authored or co-authored five books and well over 100 academic articles. Dr. Craig also writes the popular AI Goes to College newsletter. His co-authored textbooks have produced over $2 million in sales. His sixth book, Becoming Good: An Architecture for Flourishing, which is being produced following the AI Assisted Author method, will be published in 2027.",
+    bio: "Craig Van Slyke, Ph.D., is an expert in human-AI collaboration and creator of the AI Assisted Author method. He has authored or co-authored five books and well over 100 academic articles, and writes the popular AI Goes to College newsletter. His co-authored textbooks have produced over $2 million in sales. His sixth book, Becoming Good: An Architecture for Flourishing, written using the AI Assisted Author process, will be published in 2027.",
   },
 ];
 
