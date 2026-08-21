@@ -14,17 +14,20 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-function ScrollToHash() {
-  const { hash } = useLocation();
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (!hash) return;
-    const id = hash.replace("#", "");
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (hash) {
+      const id = hash.replace("#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [hash]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -35,7 +38,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <ScrollToHash />
+        <ScrollManager />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/course" element={<Course />} />
