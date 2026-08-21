@@ -38,7 +38,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <ScrollToHash />
+        <ScrollManager />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/course" element={<Course />} />
