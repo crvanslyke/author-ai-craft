@@ -20,13 +20,13 @@ const courseSchema = {
   provider: {
     "@type": "Organization",
     name: "AI-Assisted Author",
-    url: "https://author-ai-craft.lovable.app/",
+    url: "https://aiassistedauthor.ai/",
   },
   instructor: [
     { "@type": "Person", name: "Dr. Brad Miller" },
     { "@type": "Person", name: "Dr. Craig Van Slyke" },
   ],
-  url: "https://author-ai-craft.lovable.app/course",
+  url: "https://aiassistedauthor.ai/course",
   educationalLevel: "Adult continuing education",
   teaches: [
     "Content organization",
@@ -46,14 +46,14 @@ const Course = () => {
           name="description"
           content="Learn the proven workflow to turn your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig."
         />
-        <link rel="canonical" href="https://author-ai-craft.lovable.app/course" />
+        <link rel="canonical" href="https://aiassistedauthor.ai/course" />
         <meta property="og:title" content="The Course — AI-Assisted Author" />
         <meta
           property="og:description"
           content="Learn the proven workflow to turn your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig."
         />
-        <meta property="og:url" content="https://author-ai-craft.lovable.app/course" />
-        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
+        <meta property="og:url" content="https://aiassistedauthor.ai/course" />
+        <meta property="og:image" content="https://aiassistedauthor.ai/og-image.jpg" />
         <script type="application/ld+json">
           {JSON.stringify(courseSchema)}
         </script>

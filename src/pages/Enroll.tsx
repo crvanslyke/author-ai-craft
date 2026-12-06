@@ -10,7 +10,7 @@ import { FaqSection } from "@/components/enroll/FaqSection";
 import { TbdBlock } from "@/components/enroll/TbdBlock";
 import { ArrowRight, Check, ExternalLink, X } from "lucide-react";
 
-const PAGE_URL = "https://author-ai-craft.lovable.app/enroll";
+const PAGE_URL = "https://aiassistedauthor.ai/enroll";
 
 /* ---------------------------------------------------------------
  * Editable content switches.
@@ -45,7 +45,7 @@ const enrollSchema = {
   provider: {
     "@type": "Organization",
     name: "AI-Assisted Author",
-    url: "https://author-ai-craft.lovable.app/",
+    url: "https://aiassistedauthor.ai/",
   },
   instructor: [
     { "@type": "Person", name: "Dr. Brad Miller" },
@@ -132,7 +132,7 @@ const Enroll = () => {
         />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://aiassistedauthor.ai/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify(enrollSchema)}</script>
       </Helmet>

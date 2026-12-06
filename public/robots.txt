@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://author-ai-craft.lovable.app/sitemap.xml
+Sitemap: https://aiassistedauthor.ai/sitemap.xml

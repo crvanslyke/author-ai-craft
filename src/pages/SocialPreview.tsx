@@ -11,15 +11,15 @@ const shareData = {
     title: "AI-Assisted Author — Turn Your Content into a Published Book",
     description:
       "Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow.",
-    url: "https://author-ai-craft.lovable.app/",
-    image: "https://author-ai-craft.lovable.app/og-image.jpg",
+    url: "https://aiassistedauthor.ai/",
+    image: "https://aiassistedauthor.ai/og-image.jpg",
   },
   "/course": {
     title: "The Course — AI-Assisted Author",
     description:
       "Learn the proven workflow to turn your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig.",
-    url: "https://author-ai-craft.lovable.app/course",
-    image: "https://author-ai-craft.lovable.app/og-image.jpg",
+    url: "https://aiassistedauthor.ai/course",
+    image: "https://aiassistedauthor.ai/og-image.jpg",
   },
 };
 
@@ -51,7 +51,7 @@ const SocialPreview = () => {
         <meta name="robots" content="noindex, follow" />
         <link
           rel="canonical"
-          href="https://author-ai-craft.lovable.app/social-preview"
+          href="https://aiassistedauthor.ai/social-preview"
         />
         <meta
           property="og:title"
@@ -63,7 +63,7 @@ const SocialPreview = () => {
         />
         <meta
           property="og:url"
-          content="https://author-ai-craft.lovable.app/social-preview"
+          content="https://aiassistedauthor.ai/social-preview"
         />
       </Helmet>
 

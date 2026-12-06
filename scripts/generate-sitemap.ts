@@ -1,7 +1,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-const BASE_URL = "https://author-ai-craft.lovable.app";
+const BASE_URL = "https://aiassistedauthor.ai";
 
 interface SitemapEntry {
   path: string;
