@@ -9,7 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, BookOpen, Compass, Layers, Mic, Tag } from "lucide-react";
 
-const PAGE_URL = "https://author-ai-craft.lovable.app/empowered";
+const PAGE_URL = "https://aiassistedauthor.ai/empowered";
 
 const offerSchema = {
   "@context": "https://schema.org",
@@ -20,7 +20,7 @@ const offerSchema = {
   provider: {
     "@type": "Organization",
     name: "AI-Assisted Author",
-    url: "https://author-ai-craft.lovable.app/",
+    url: "https://aiassistedauthor.ai/",
   },
   instructor: [
     { "@type": "Person", name: "Dr. Brad Miller" },
@@ -134,7 +134,7 @@ const Empowered = () => {
           content="Empowered Podcasting Conference attendees save $50 on AI-Assisted Author with code EPC50."
         />
         <meta property="og:url" content={PAGE_URL} />
-        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
+        <meta property="og:image" content="https://aiassistedauthor.ai/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(offerSchema)}</script>
       </Helmet>
 

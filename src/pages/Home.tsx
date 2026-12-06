@@ -9,13 +9,13 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "AI-Assisted Author",
-  url: "https://author-ai-craft.lovable.app/",
+  url: "https://aiassistedauthor.ai/",
   description:
     "Turn your existing content into a published book with an AI-assisted workflow.",
   publisher: {
     "@type": "Organization",
     name: "AI-Assisted Author",
-    url: "https://author-ai-craft.lovable.app/",
+    url: "https://aiassistedauthor.ai/",
   },
 };
 
@@ -28,14 +28,14 @@ const Home = () => {
           name="description"
           content="Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow."
         />
-        <link rel="canonical" href="https://author-ai-craft.lovable.app/" />
+        <link rel="canonical" href="https://aiassistedauthor.ai/" />
         <meta property="og:title" content="AI-Assisted Author — Turn Your Content into a Published Book" />
         <meta
           property="og:description"
           content="Transform your podcasts, blogs, and videos into a published book with Dr. Brad and Dr. Craig's AI-assisted author workflow."
         />
-        <meta property="og:url" content="https://author-ai-craft.lovable.app/" />
-        <meta property="og:image" content="https://author-ai-craft.lovable.app/og-image.jpg" />
+        <meta property="og:url" content="https://aiassistedauthor.ai/" />
+        <meta property="og:image" content="https://aiassistedauthor.ai/og-image.jpg" />
         <script type="application/ld+json">
           {JSON.stringify(websiteSchema)}
         </script>

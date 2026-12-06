@@ -71,10 +71,10 @@ const Unsubscribe = () => {
       <Helmet>
         <title>Email Preferences — AI-Assisted Author</title>
         <meta name="description" content="Manage your email preferences for AI-Assisted Author." />
-        <link rel="canonical" href="https://author-ai-craft.lovable.app/unsubscribe" />
+        <link rel="canonical" href="https://aiassistedauthor.ai/unsubscribe" />
         <meta property="og:title" content="Email Preferences — AI-Assisted Author" />
         <meta property="og:description" content="Manage your email preferences for AI-Assisted Author." />
-        <meta property="og:url" content="https://author-ai-craft.lovable.app/unsubscribe" />
+        <meta property="og:url" content="https://aiassistedauthor.ai/unsubscribe" />
       </Helmet>
       <div className="w-full max-w-md text-center bg-card border border-border rounded-lg p-8">
         <h1 className="text-2xl font-serif font-semibold text-foreground mb-3">
